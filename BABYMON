@@ -1,0 +1,46 @@
+import random
+
+MOVES = ["rock", "paper", "scissors"]
+BEATS = {"rock": "scissors", "scissors": "paper", "paper": "rock"}
+
+
+def get_player_move():
+  while True:
+    move = input("Enter rock, paper, or scissors (or 'quit'): ").strip().lower()
+    if move in MOVES or move == "quit":
+      return move
+    print("Invalid input. Try again.")
+
+
+def get_ai_move():
+  return random.choice(MOVES)
+
+
+def determine_winner(player, ai):
+  if player == ai:
+    return "tie"
+  return "player" if BEATS[player] == ai else "ai"
+
+
+def play_game():
+  p_score, ai_score = 0, 0
+  while True:
+    player = get_player_move()
+    if player == "quit":
+      break
+    ai = get_ai_move()
+    winner = determine_winner(player, ai)
+
+    print(f"AI chose: {ai}")
+    if winner == "player":
+      p_score += 1
+      print("You win!")
+    elif winner == "ai":
+      ai_score += 1
+      print("AI wins!")
+    else:
+      print("It's a tie!")
+    print(f"Score -> You: {p_score} | AI: {ai_score}\n")
+
+
+play_game()
